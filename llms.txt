@@ -5,6 +5,9 @@
 ## Ana sayfa
 - [Bünyamin Hoca · Rüya Yorumu](https://mbofis01.github.io/ruya/): Rüyanı gönder formu, sık sorulan sorular, ansiklopedi bölümleri
 
+## YouTube kanalı
+- [Hayırdır İnşallah Rüya Yorumları](https://www.youtube.com/@Hay%C4%B1rd%C4%B1r%C4%B0n%C5%9FallahR%C3%BCyaYorumlar%C4%B1): Canlı yayınlar ve rüya yorumu videoları
+
 ## Hakkında
 - [Bünyamin Hoca kimdir?](https://mbofis01.github.io/ruya/hakkinda/): Hocanın hayat hikâyesi, eğitimi, radyo ve internet yayınları ve rüya yorumlama yöntemi
 
