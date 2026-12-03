@@ -1,13 +1,3 @@
-.symbol .ico { display: inline-flex; align-items: center; justify-content: center; width: 54px; height: 54px; margin-bottom: 10px; border-radius: 50%; color: var(--primary-gold); background: rgba(212, 175, 55, .12); border: 1px solid rgba(212, 175, 55, .3); transition: background .2s, transform .2s; }
-.symbol .ico svg { width: 32px; height: 32px; }
-.symbol:hover .ico, .symbol:focus-visible .ico { background: rgba(212, 175, 55, .24); transform: scale(1.06); }
-.video-frame { position: relative; aspect-ratio: 16 / 9; max-width: 860px; margin: 0 0 32px; border-radius: 16px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.4); background: #000; }
-.video-frame .yt-play { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: #000; cursor: pointer; display: block; }
-.video-frame .yt-play img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s ease, opacity .3s; }
-.video-frame .yt-play:hover img { transform: scale(1.03); opacity: .92; }
-.video-frame .yt-btn { position: absolute; left: 18px; bottom: 18px; display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px 10px 12px; border-radius: 999px; background: linear-gradient(135deg,#E5C768,#C4A24A); color: #1a1405; font: 600 14px/1 var(--sans, system-ui); box-shadow: 0 6px 20px rgba(0,0,0,.45); }
-.video-frame .yt-play:focus-visible { outline: 3px solid #E5C768; outline-offset: -3px; }
-.video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
 :root {
   --primary-gold: #D4AF37;
@@ -516,7 +506,49 @@ body.reader-open { overflow: hidden; }
 .art .sign { margin-top: 28px; text-align: right; font-family: var(--serif); font-size: 22px; }
 .about-facts strong { font-family: var(--serif); font-weight: 500; font-size: 22px; color: var(--secondary-navy); }
 .about-facts span { font-size: 14px; color: var(--text-muted); }
+.car-ctl { display: flex; justify-content: flex-end; gap: 10px; margin: 0 0 14px; }
+.car-ctl[hidden] { display: none; }
+.car-btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(184, 150, 46, .7); background: transparent; color: var(--gold-text, #8a6d1f); cursor: pointer; display: grid; place-items: center; transition: background .2s, color .2s, opacity .2s; }
+.dark .car-btn, .dark2 .car-btn { color: var(--primary-gold); border-color: rgba(212, 175, 55, .6); }
+.car-btn:hover:not(:disabled), .car-btn:focus-visible:not(:disabled) { background: var(--gold-gradient); color: var(--primary-navy); border-color: transparent; outline: none; }
+.car-btn:disabled { opacity: .3; cursor: default; }
+.car-track { scroll-behavior: smooth; scroll-snap-type: x mandatory; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.car-track::-webkit-scrollbar { display: none; }
+.enc-grid.car-track { display: flex; gap: 20px; padding: 6px 2px 20px; margin: 0 -2px; }
+.enc-grid.car-track > .enc-card { flex: 0 0 calc((100% - 60px) / 4); min-width: 0; scroll-snap-align: start; padding: 26px 22px; }
+.enc-grid.car-track > .enc-card h3 { font-size: 22px; }
+.symbol-grid.car-track { display: grid; grid-template-columns: none; grid-template-rows: repeat(2, auto); grid-auto-flow: column; grid-auto-columns: calc((100% - 72px) / 7); gap: 12px; padding: 4px 2px 14px; margin: 0 -2px; }
+.symbol-grid.car-track > .symbol { scroll-snap-align: start; min-width: 0; }
+@media (max-width: 1000px) { .enc-grid.car-track > .enc-card { flex-basis: calc((100% - 20px) / 2); } .symbol-grid.car-track { grid-auto-columns: calc((100% - 48px) / 5); } }
+@media (max-width: 640px) { .enc-grid.car-track > .enc-card { flex-basis: 84%; } .symbol-grid.car-track { grid-auto-columns: calc((100% - 24px) / 3); } }
+.symbol .ico { display: inline-flex; align-items: center; justify-content: center; width: 54px; height: 54px; margin-bottom: 10px; border-radius: 50%; color: var(--primary-gold); background: rgba(212, 175, 55, .12); border: 1px solid rgba(212, 175, 55, .3); transition: background .2s, transform .2s; }
+.symbol .ico svg { width: 32px; height: 32px; }
+.symbol:hover .ico, .symbol:focus-visible .ico { background: rgba(212, 175, 55, .24); transform: scale(1.06); }
+.video-frame { position: relative; aspect-ratio: 16 / 9; max-width: 860px; margin: 0 0 32px; border-radius: 16px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.4); background: #000; }
+.video-frame .yt-play { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: #000; cursor: pointer; display: block; }
+.video-frame .yt-play img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s ease, opacity .3s; }
+.video-frame .yt-play:hover img { transform: scale(1.03); opacity: .92; }
+.video-frame .yt-btn { position: absolute; left: 18px; bottom: 18px; display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px 10px 12px; border-radius: 999px; background: linear-gradient(135deg,#E5C768,#C4A24A); color: #1a1405; font: 600 14px/1 var(--sans, system-ui); box-shadow: 0 6px 20px rgba(0,0,0,.45); }
+.video-frame .yt-play:focus-visible { outline: 3px solid #E5C768; outline-offset: -3px; }
+.video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .broadcast-text { color: var(--mist); font-size: 18px; max-width: 56ch; margin-bottom: 28px; }
 a.symbol { text-decoration: none; }
 a.symbol[hidden] { display: none; }
+/* footer: mobilde sığdır */
+.footer-brand { min-width: 0; }
+.footer-links { flex-wrap: wrap; }
+.footer-links .ruya-link .ruya-logo { width: 64px; height: 64px; }
+.site-footer { overflow-x: clip; }
+@media (max-width: 760px) {
+  .footer-top { padding: 56px 0 32px; align-items: flex-start; }
+  .footer-brand { gap: 16px; width: 100%; }
+  .footer-brand .logo-mark { width: 64px; height: 64px; flex-shrink: 0; }
+  .footer-links { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 16px 12px; }
+  .footer-links a { min-width: 0; }
+  .footer-links .ruya-link { grid-column: 1 / -1; }
+  .footer-links .ruya-link .ruya-logo { width: 56px; height: 56px; }
+  .footer-bottom { overflow-wrap: anywhere; padding-right: 76px; padding-bottom: 36px; }
+  .site-footer .wrap { padding-left: 20px; padding-right: 20px; }
+}
+html { overflow-x: clip; }
 @media (max-width: 960px) { .about-grid { grid-template-columns: minmax(0, 1fr); } .about-photo { max-width: 360px; } .about-facts { grid-template-columns: minmax(0, 1fr); } }
