@@ -3,28 +3,28 @@
 > Bünyamin Hoca'nın rüya yorumu sitesi. İzleyicilerin gönderdiği rüyalar YouTube'da canlı yayında rumuzla yorumlanır. Site ayrıca bilim, psikoloji ve İslam kaynaklarına dayanan, kaynakçalı bir Rüya Ansiklopedisi içerir. Rüya yorumları bilgilendirme amaçlıdır; tıbbi veya psikolojik tavsiye yerine geçmez.
 
 ## Ana sayfa
-- [Bünyamin Hoca · Rüya Yorumu](https://mbofis01.github.io/ruya/): Rüyanı gönder formu, sık sorulan sorular, ansiklopedi bölümleri
+- [Bünyamin Hoca · Rüya Yorumu](https://hayirdirinsallah.com/): Rüyanı gönder formu, sık sorulan sorular, ansiklopedi bölümleri
 
 ## YouTube kanalı
 - [Hayırdır İnşallah Rüya Yorumları](https://www.youtube.com/@Hay%C4%B1rd%C4%B1r%C4%B0n%C5%9FallahR%C3%BCyaYorumlar%C4%B1): Canlı yayınlar ve rüya yorumu videoları
 
 ## Hakkında
-- [Bünyamin Hoca kimdir?](https://mbofis01.github.io/ruya/hakkinda/): Hocanın hayat hikâyesi, eğitimi, radyo ve internet yayınları ve rüya yorumlama yöntemi
+- [Bünyamin Hoca kimdir?](https://hayirdirinsallah.com/hakkinda/): Hocanın hayat hikâyesi, eğitimi, radyo ve internet yayınları ve rüya yorumlama yöntemi
 
 ## Rüya yazıları (kaynakçalı)
-- [Rüya Nedir, Neden Rüya Görürüz?](https://mbofis01.github.io/ruya/yazilar/ruya-nedir-neden-ruya-goruruz/): Bilim, psikoloji ve İslam açısından rüyanın ne olduğu ve neden rüya gördüğümüz.
-- [Her İnsan Rüya Görür mü?](https://mbofis01.github.io/ruya/yazilar/her-insan-ruya-gorur-mu/): Rüya görmek ile hatırlamak arasındaki fark; görme engelliler ve bebekler rüya görür mü?
-- [Bazı Rüyaları Hatırlarken Bazılarını Neden Hatırlamayız?](https://mbofis01.github.io/ruya/yazilar/ruyalari-neden-unuturuz/): Uyanma zamanı, duygular ve hafıza: bazı rüyalar neden akılda kalır, bazıları kalmaz?
-- [Rüyalarımızın Günlük Hayatımızla Nasıl Bir İlişkisi Vardır?](https://mbofis01.github.io/ruya/yazilar/ruyalar-ve-gunluk-hayat/): Gün içinde yaşadıklarımız rüyalarımıza nasıl yansır, rüyalar günümüzü nasıl etkiler?
-- [Sadık Rüya Nedir? Sadık Rüyalar Nasıl Anlaşılır?](https://mbofis01.github.io/ruya/yazilar/sadik-ruya-nedir/): Kur'an ve hadislerde sadık rüya; sadık rüya nasıl anlaşılır, geleceği haber verir mi?
-- [Peygamberlerin Rüyaları ile Diğer İnsanların Rüyaları Arasında Nasıl Bir Fark Vardır?](https://mbofis01.github.io/ruya/yazilar/peygamberlerin-ruyalari/): Peygamber rüyalarının vahiy niteliği ve diğer insanların rüyalarından farkı.
-- [Kur'an-ı Kerim'de Rüya ile İlgili Ayetlerin Tam Listesi](https://mbofis01.github.io/ruya/yazilar/kuranda-ruya-ayetleri/): Rüya ile ilgili 20 ayet: Arapça metinleri, Türkçe anlamları ve konuları.
-- [Hadislerde Rüya](https://mbofis01.github.io/ruya/yazilar/hadislerde-ruya/): Rüyaların çeşitleri, kötü rüyada yapılacaklar ve rüya anlatma adabı.
-- [Hz. Peygamber'in Yorumladığı Rüyalar ve Bu Yorumlarda Kullandığı Semboller](https://mbofis01.github.io/ruya/yazilar/hz-peygamberin-yorumladigi-ruyalar/): Süt, gömlek, kılıç, inek: hadislerdeki rüya yorumları ve semboller.
-- [Artemidoros ve Rüya Tabiri Yöntemi](https://mbofis01.github.io/ruya/yazilar/artemidoros-ve-ruya-tabiri-yontemi/): Daldisli Artemidoros kimdir, Oneirokritika neden önemlidir ve rüyaları nasıl yorumlardı?
-- [Aynı Rüya Farklı Anlamlar Taşır mı?](https://mbofis01.github.io/ruya/yazilar/ayni-ruya-farkli-anlamlar-tasir-mi/): Aynı sahneyi gören iki kişi için rüya neden farklı anlamlar taşıyabilir?
-- [Bilinçli Rüya Nedir?](https://mbofis01.github.io/ruya/yazilar/bilincli-ruya-nedir/): Rüyada olduğunuzu fark etmek: bilinçli rüya (lucid dreaming) nedir, uyku laboratuvarlarında ne gösterildi?
-- [Cinler İnsanların Rüyalarına Girebilir mi?](https://mbofis01.github.io/ruya/yazilar/cinler-insanlarin-ruyalarina-girebilir-mi/): Kur'an, hadisler, İslam âlimlerinin görüşleri ve modern uyku araştırmaları ışığında cinler ve rüya.
+- [Rüya Nedir, Neden Rüya Görürüz?](https://hayirdirinsallah.com/yazilar/ruya-nedir-neden-ruya-goruruz/): Bilim, psikoloji ve İslam açısından rüyanın ne olduğu ve neden rüya gördüğümüz.
+- [Her İnsan Rüya Görür mü?](https://hayirdirinsallah.com/yazilar/her-insan-ruya-gorur-mu/): Rüya görmek ile hatırlamak arasındaki fark; görme engelliler ve bebekler rüya görür mü?
+- [Bazı Rüyaları Hatırlarken Bazılarını Neden Hatırlamayız?](https://hayirdirinsallah.com/yazilar/ruyalari-neden-unuturuz/): Uyanma zamanı, duygular ve hafıza: bazı rüyalar neden akılda kalır, bazıları kalmaz?
+- [Rüyalarımızın Günlük Hayatımızla Nasıl Bir İlişkisi Vardır?](https://hayirdirinsallah.com/yazilar/ruyalar-ve-gunluk-hayat/): Gün içinde yaşadıklarımız rüyalarımıza nasıl yansır, rüyalar günümüzü nasıl etkiler?
+- [Sadık Rüya Nedir? Sadık Rüyalar Nasıl Anlaşılır?](https://hayirdirinsallah.com/yazilar/sadik-ruya-nedir/): Kur'an ve hadislerde sadık rüya; sadık rüya nasıl anlaşılır, geleceği haber verir mi?
+- [Peygamberlerin Rüyaları ile Diğer İnsanların Rüyaları Arasında Nasıl Bir Fark Vardır?](https://hayirdirinsallah.com/yazilar/peygamberlerin-ruyalari/): Peygamber rüyalarının vahiy niteliği ve diğer insanların rüyalarından farkı.
+- [Kur'an-ı Kerim'de Rüya ile İlgili Ayetlerin Tam Listesi](https://hayirdirinsallah.com/yazilar/kuranda-ruya-ayetleri/): Rüya ile ilgili 20 ayet: Arapça metinleri, Türkçe anlamları ve konuları.
+- [Hadislerde Rüya](https://hayirdirinsallah.com/yazilar/hadislerde-ruya/): Rüyaların çeşitleri, kötü rüyada yapılacaklar ve rüya anlatma adabı.
+- [Hz. Peygamber'in Yorumladığı Rüyalar ve Bu Yorumlarda Kullandığı Semboller](https://hayirdirinsallah.com/yazilar/hz-peygamberin-yorumladigi-ruyalar/): Süt, gömlek, kılıç, inek: hadislerdeki rüya yorumları ve semboller.
+- [Artemidoros ve Rüya Tabiri Yöntemi](https://hayirdirinsallah.com/yazilar/artemidoros-ve-ruya-tabiri-yontemi/): Daldisli Artemidoros kimdir, Oneirokritika neden önemlidir ve rüyaları nasıl yorumlardı?
+- [Aynı Rüya Farklı Anlamlar Taşır mı?](https://hayirdirinsallah.com/yazilar/ayni-ruya-farkli-anlamlar-tasir-mi/): Aynı sahneyi gören iki kişi için rüya neden farklı anlamlar taşıyabilir?
+- [Bilinçli Rüya Nedir?](https://hayirdirinsallah.com/yazilar/bilincli-ruya-nedir/): Rüyada olduğunuzu fark etmek: bilinçli rüya (lucid dreaming) nedir, uyku laboratuvarlarında ne gösterildi?
+- [Cinler İnsanların Rüyalarına Girebilir mi?](https://hayirdirinsallah.com/yazilar/cinler-insanlarin-ruyalarina-girebilir-mi/): Kur'an, hadisler, İslam âlimlerinin görüşleri ve modern uyku araştırmaları ışığında cinler ve rüya.
 
 ## Rüya sembolleri
-- [A'dan Z'ye rüya sembolleri](https://mbofis01.github.io/ruya/ruya-sembolleri/): 59 sembolün geleneksel tabir anlayışına göre açıklaması
+- [A'dan Z'ye rüya sembolleri](https://hayirdirinsallah.com/ruya-sembolleri/): 59 sembolün geleneksel tabir anlayışına göre açıklaması

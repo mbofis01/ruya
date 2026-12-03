@@ -31,4 +31,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://mbofis01.github.io/ruya/sitemap.xml
+Sitemap: https://hayirdirinsallah.com/sitemap.xml
