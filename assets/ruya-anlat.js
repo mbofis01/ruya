@@ -109,33 +109,54 @@
 
   function Recorder(box, opts) {
     var btn = box.querySelector('[data-act="toggle"]'), lbl = box.querySelector('.rec-lbl'), time = box.querySelector('.rec-time');
-    var audio = box.querySelector('.rec-audio'), status = box.querySelector('.rec-status'), retry = box.querySelector('[data-act="retry"]');
-    var mr = null, chunks = [], stream = null, t0 = 0, tick = null, lastFile = null, lastFields = null, busy = false;
+    var audio = box.querySelector('.rec-audio'), status = box.querySelector('.rec-status');
+    var acts = box.querySelector('.rec-acts'), delBtn = box.querySelector('[data-act="del"]'), sendBtn = box.querySelector('[data-act="send"]');
+    var mr = null, chunks = [], stream = null, t0 = 0, tick = null, blob = null, dur = '', busy = false, url = null;
     function say(msg, cls) { status.textContent = msg; status.className = 'rec-status' + (cls ? ' ' + cls : ''); }
     function fmt(s) { var m = Math.floor(s / 60), r = Math.floor(s % 60); return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r; }
-    function deliver() {
-      busy = true; btn.disabled = true; retry.hidden = true;
-      say('Ses kaydınız gönderiliyor…');
-      send(lastFields, lastFile).then(function () {
-        say('Teşekkürler! Sesli rüyanız Bünyamin Hoca\'ya ulaştı.', 'ok');
-        lbl.textContent = 'Yeni kayıt başlat'; if (opts.onSent) opts.onSent();
-      }).catch(function () {
-        say('Gönderim başarısız oldu. İnternet bağlantınızı kontrol edip tekrar deneyin.', 'err'); retry.hidden = false;
-      }).then(function () { busy = false; btn.disabled = false; });
+    // Görünüm durumları: bos | kayit | hazir | gonderildi
+    function view(st) {
+      box.setAttribute('data-state', st);
+      btn.hidden = st === 'hazir';
+      acts.hidden = st !== 'hazir';
+      audio.hidden = st !== 'hazir';
+      lbl.textContent = st === 'kayit' ? 'Kaydı bitir' : st === 'gonderildi' ? 'Yeni kayıt başlat' : 'Kaydı başlat';
+      if (st === 'bos' || st === 'gonderildi') time.textContent = '00:00';
+    }
+    function clear() {
+      if (url) URL.revokeObjectURL(url);
+      url = null; blob = null; dur = ''; audio.removeAttribute('src'); try { audio.load(); } catch (e) {}
     }
     function finish() {
       clearInterval(tick); box.classList.remove('live');
       if (stream) stream.getTracks().forEach(function (t) { t.stop(); });
       var type = (mr && mr.mimeType) || pickType() || 'audio/webm';
-      var blob = new Blob(chunks, { type: type.split(';')[0] });
-      if (!blob.size) { say('Kayıt alınamadı, lütfen tekrar deneyin.', 'err'); lbl.textContent = 'Kaydı başlat'; return; }
-      var fields = opts.fields();
-      lastFile = new File([blob], 'ruya-' + slug(fields.Rumuz) + '-' + stamp() + '.' + ext(type), { type: blob.type });
-      lastFields = Object.assign(fields, { 'Kayıt süresi': fmt((Date.now() - t0) / 1000), _subject: 'Sesli rüya · ' + (fields.Rumuz || '') });
-      audio.src = URL.createObjectURL(blob); audio.hidden = false;
-      lbl.textContent = 'Kaydı başlat';
-      deliver();
+      var b = new Blob(chunks, { type: type.split(';')[0] });
+      if (!b.size) { say('Kayıt alınamadı, lütfen tekrar deneyin.', 'err'); view('bos'); return; }
+      blob = b; blob._ext = ext(type); dur = fmt((Date.now() - t0) / 1000);
+      url = URL.createObjectURL(blob); audio.src = url;
+      view('hazir');
+      say('Kaydınız hazır (' + dur + '). Dinleyebilir, silip yeniden kaydedebilir ya da gönderebilirsiniz.');
     }
+    function doSend() {
+      if (!blob || busy) return Promise.resolve(false);
+      if (!opts.validate()) return Promise.resolve(false);
+      var fields = opts.fields();
+      var file = new File([blob], 'ruya-' + slug(fields.Rumuz) + '-' + stamp() + '.' + blob._ext, { type: blob.type });
+      fields['Kayıt süresi'] = dur; fields._subject = 'Sesli rüya · ' + (fields.Rumuz || '');
+      busy = true; sendBtn.disabled = true; delBtn.disabled = true; sendBtn.textContent = 'Gönderiliyor…';
+      say('Ses kaydınız gönderiliyor…');
+      return send(fields, file).then(function () {
+        clear(); view('gonderildi');
+        say('Teşekkürler! Sesli rüyanız Bünyamin Hoca\'ya ulaştı.', 'ok');
+        if (opts.onSent) opts.onSent();
+        return true;
+      }).catch(function () {
+        say('Gönderim başarısız oldu. İnternet bağlantınızı kontrol edip tekrar "Gönder"e basın.', 'err');
+        return false;
+      }).then(function (r) { busy = false; sendBtn.disabled = false; delBtn.disabled = false; sendBtn.innerHTML = SEND_HTML; return r; });
+    }
+    var SEND_HTML = sendBtn.innerHTML;
     btn.addEventListener('click', function () {
       if (busy) return;
       if (mr && mr.state === 'recording') { mr.stop(); return; }
@@ -143,19 +164,27 @@
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) { say('Tarayıcınız ses kaydını desteklemiyor. Lütfen "YAZ" seçeneğini kullanın.', 'err'); return; }
       say('Mikrofon izni bekleniyor…');
       navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }).then(function (s) {
+        clear();
         stream = s; chunks = []; var type = pickType();
         mr = new MediaRecorder(s, type ? { mimeType: type, audioBitsPerSecond: 48000 } : undefined);
         mr.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
         mr.onstop = finish;
-        mr.start(1000); t0 = Date.now(); box.classList.add('live'); audio.hidden = true;
-        lbl.textContent = 'Kaydı bitir ve gönder'; say('Kayıt yapılıyor… Rüyanızı anlatın.');
+        mr.start(1000); t0 = Date.now(); box.classList.add('live');
+        view('kayit'); say('Kayıt yapılıyor… Rüyanızı anlatın.');
         time.textContent = '00:00';
         tick = setInterval(function () { var s = (Date.now() - t0) / 1000; time.textContent = fmt(s); if (s >= MAX_SEC && mr.state === 'recording') mr.stop(); }, 250);
       }).catch(function () { say('Mikrofona erişilemedi. Tarayıcı izinlerini kontrol edin.', 'err'); });
     });
-    retry.addEventListener('click', function () { if (lastFile && !busy) deliver(); });
-    this.recording = function () { return mr && mr.state === 'recording'; };
-    this.stop = function () { if (mr && mr.state === 'recording') mr.stop(); };
+    delBtn.addEventListener('click', function () {
+      if (busy) return;
+      clear(); view('bos'); say('Kayıt silindi. Yeniden kaydetmek için "Kaydı başlat"a basın.');
+      btn.focus();
+    });
+    sendBtn.addEventListener('click', function () { doSend(); });
+    view('bos');
+    this.hasRecording = function () { return !!blob; };
+    this.recording = function () { return !!(mr && mr.state === 'recording'); };
+    this.send = doSend;
   }
 
   function setMode(scope, mode) {
@@ -224,14 +253,18 @@
       lMsg(''); return true;
     }
     LABEL.ruya = 'Rüya';
-    new Recorder(lRec, {
+    var lRecorder = new Recorder(lRec, {
       validate: function () { return lValidate(false); },
       fields: function () { return letterFields('Mektup · Sesli anlat'); },
       onSent: function () { lMsg('Sesli rüyanız gönderildi. Teşekkür ederiz!'); }
     });
     lf.addEventListener('submit', function (e) {
       e.preventDefault();
-      if (lf.classList.contains('voice')) { var b = lRec.querySelector('.rec-btn'); lMsg('Sesli anlatım için önce kaydı başlatın; kaydı bitirdiğinizde rüyanız otomatik gönderilir.'); b.focus(); return; }
+      if (lf.classList.contains('voice')) {
+        if (lRecorder.recording()) { lMsg('Önce "Kaydı bitir"e basın, sonra gönderin.', true); return; }
+        if (!lRecorder.hasRecording()) { lMsg('Sesli anlatım için önce kaydı başlatın ve bitirin.', true); lRec.querySelector('.rec-btn').focus(); return; }
+        lRecorder.send(); return;
+      }
       if (!lValidate(true)) return;
       var seal = lf.querySelector('.seal'); seal.disabled = true; lMsg('Rüyanız gönderiliyor…');
       var fields = letterFields('Mektup · Yazılı'); fields['Rüya'] = val(lf, 'ruya'); fields._subject = 'Yazılı rüya · ' + fields.Rumuz;
