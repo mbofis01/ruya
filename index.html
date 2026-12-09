@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=20261209c">
 </head>
 <body>
 
@@ -139,10 +139,13 @@
               <button type="button" class="rec-btn" data-act="toggle"><span class="rec-dot" aria-hidden="true"></span><span class="rec-lbl">Kaydı başlat</span></button>
               <span class="rec-time" aria-live="off">00:00</span>
             </div>
-            <p class="rec-hint">Mikrofon izni istenecek. Kaydı bitirdiğinizde rüyanız otomatik olarak gönderilir (en fazla 15 dakika).</p>
+            <p class="rec-hint">Mikrofon izni istenecek. Kaydı bitirince dinleyebilir, silip yeniden kaydedebilir ya da gönderebilirsiniz (en fazla 15 dakika).</p>
             <audio class="rec-audio" controls hidden></audio>
             <p class="rec-status" role="status" aria-live="polite"></p>
-            <button type="button" class="rec-retry" data-act="retry" hidden>Tekrar göndermeyi dene</button>
+            <div class="rec-acts" hidden>
+              <button type="button" class="rec-del" data-act="del"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>Sil, yeniden kaydet</button>
+              <button type="button" class="rec-send" data-act="send"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>Gönder</button>
+            </div>
           </div>
           <p class="qf-err" role="alert" hidden></p>
           <a class="btn btn-primary qf-next" href="#mektup">Devam et <span aria-hidden="true">→</span></a>
@@ -303,10 +306,13 @@
             <button type="button" class="rec-btn" data-act="toggle"><span class="rec-dot" aria-hidden="true"></span><span class="rec-lbl">Kaydı başlat</span></button>
             <span class="rec-time" aria-live="off">00:00</span>
           </div>
-          <p class="rec-hint">Mikrofon izni istenecek. Kaydı bitirdiğinizde rüyanız, yukarıdaki bilgilerle birlikte otomatik olarak gönderilir (en fazla 15 dakika).</p>
+          <p class="rec-hint">Mikrofon izni istenecek. Kaydı bitirince dinleyebilir, silip yeniden kaydedebilir; "Gönder" ya da "Rüyamı Gönder" ile yukarıdaki bilgilerle birlikte gönderebilirsiniz (en fazla 15 dakika).</p>
           <audio class="rec-audio" controls hidden></audio>
           <p class="rec-status" role="status" aria-live="polite"></p>
-          <button type="button" class="rec-retry" data-act="retry" hidden>Tekrar göndermeyi dene</button>
+          <div class="rec-acts" hidden>
+              <button type="button" class="rec-del" data-act="del"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>Sil, yeniden kaydet</button>
+              <button type="button" class="rec-send" data-act="send"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>Gönder</button>
+            </div>
         </div>
         <p class="req-note"><span class="req" aria-hidden="true">*</span> işaretli alanların doldurulması zorunludur. Diğer alanlar isteğe bağlıdır.</p>
         <div class="sign">
@@ -500,7 +506,7 @@
 </script>
 
 <script src="assets/nav.js"></script>
-<script src="assets/ruya-anlat.js" defer></script>
+<script src="assets/ruya-anlat.js?v=20261209c" defer></script>
 <script>
 (function () {
   /* eski #yazi-N bağlantıları yeni sayfalara yönlenir */
