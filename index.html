@@ -61,49 +61,64 @@
     <div class="layer lit" aria-hidden="true"></div>
     <canvas id="stars" aria-hidden="true"></canvas>
     <div class="wrap hero-inner">
-      <div class="hero-text hero-car" id="heroCar" aria-roledescription="carousel" aria-label="Öne çıkan rüya yazıları">
+      <div class="hero-text hero-car" id="heroCar" aria-label="Öne çıkan rüya yazıları">
         <h1 class="sr">Bünyamin Hoca · Rüya yorumcusu</h1>
         <p class="kicker">Rüya yazıları</p>
-        <div class="hc-viewport">
-          <div class="hc-track">
-          <article class="hc-slide" role="group" aria-roledescription="slayt" aria-label="1 / 5">
-            <span class="hc-no">01</span>
-            <h2 class="hc-title"><a href="yazilar/ruya-nedir-neden-ruya-goruruz/">Rüya Nedir, Neden Rüya Görürüz?</a></h2>
-            <p class="hc-desc">Bilim, psikoloji ve İslam açısından rüyanın ne olduğu ve neden rüya gördüğümüz.</p>
-            <a class="btn btn-primary hc-read" href="yazilar/ruya-nedir-neden-ruya-goruruz/">Yazıyı oku <span aria-hidden="true">→</span></a>
-          </article>
-          <article class="hc-slide" role="group" aria-roledescription="slayt" aria-label="2 / 5" aria-hidden="true">
-            <span class="hc-no">02</span>
-            <h2 class="hc-title"><a href="yazilar/her-insan-ruya-gorur-mu/">Her İnsan Rüya Görür mü?</a></h2>
-            <p class="hc-desc">Rüya görmek ile hatırlamak arasındaki fark; görme engelliler ve bebekler rüya görür mü?</p>
-            <a class="btn btn-primary hc-read" href="yazilar/her-insan-ruya-gorur-mu/" tabindex="-1">Yazıyı oku <span aria-hidden="true">→</span></a>
-          </article>
-          <article class="hc-slide" role="group" aria-roledescription="slayt" aria-label="3 / 5" aria-hidden="true">
-            <span class="hc-no">03</span>
-            <h2 class="hc-title"><a href="yazilar/ruyalari-neden-unuturuz/">Bazı Rüyaları Hatırlarken Bazılarını Neden Hatırlamayız?</a></h2>
-            <p class="hc-desc">Uyanma zamanı, duygular ve hafıza: bazı rüyalar neden akılda kalır, bazıları kalmaz?</p>
-            <a class="btn btn-primary hc-read" href="yazilar/ruyalari-neden-unuturuz/" tabindex="-1">Yazıyı oku <span aria-hidden="true">→</span></a>
-          </article>
-          <article class="hc-slide" role="group" aria-roledescription="slayt" aria-label="4 / 5" aria-hidden="true">
-            <span class="hc-no">04</span>
-            <h2 class="hc-title"><a href="yazilar/ruyalar-ve-gunluk-hayat/">Rüyalarımızın Günlük Hayatımızla Nasıl Bir İlişkisi Vardır?</a></h2>
-            <p class="hc-desc">Gün içinde yaşadıklarımız rüyalarımıza nasıl yansır, rüyalar günümüzü nasıl etkiler?</p>
-            <a class="btn btn-primary hc-read" href="yazilar/ruyalar-ve-gunluk-hayat/" tabindex="-1">Yazıyı oku <span aria-hidden="true">→</span></a>
-          </article>
-          <article class="hc-slide" role="group" aria-roledescription="slayt" aria-label="5 / 5" aria-hidden="true">
-            <span class="hc-no">05</span>
-            <h2 class="hc-title"><a href="yazilar/sadik-ruya-nedir/">Sadık Rüya Nedir? Sadık Rüyalar Nasıl Anlaşılır?</a></h2>
-            <p class="hc-desc">Kur'an ve hadislerde sadık rüya; sadık rüya nasıl anlaşılır, geleceği haber verir mi?</p>
-            <a class="btn btn-primary hc-read" href="yazilar/sadik-ruya-nedir/" tabindex="-1">Yazıyı oku <span aria-hidden="true">→</span></a>
-          </article>
+        <div class="as-scroll">
+          <div class="as-track">
+            <a class="as-card" href="yazilar/ruya-nedir-neden-ruya-goruruz/">
+              <img class="as-bg" src="assets/yazi-1.jpg" alt="" loading="lazy" width="640" height="480">
+              <span class="as-no">01 · Yazı</span>
+              <span class="as-body"><span class="as-title">Rüya Nedir, Neden Rüya Görürüz?</span><span class="as-desc">Bilim, psikoloji ve İslam açısından rüya.</span><span class="as-more">Devamını oku →</span></span>
+            </a>
+            <a class="as-card" href="yazilar/her-insan-ruya-gorur-mu/">
+              <img class="as-bg" src="assets/yazi-2.jpg" alt="" loading="lazy" width="640" height="480">
+              <span class="as-no">02 · Yazı</span>
+              <span class="as-body"><span class="as-title">Her İnsan Rüya Görür mü?</span><span class="as-desc">Bebekler ve görme engelliler rüya görür mü?</span><span class="as-more">Devamını oku →</span></span>
+            </a>
+            <a class="as-card" href="#tarih" data-slot="tarih">
+              <img class="as-bg" src="assets/kayan/tarih-1.jpg" alt="" loading="lazy" width="640" height="480">
+              <span class="as-no">03 · Tarihte rüya</span>
+              <span class="as-body"><span class="as-title">Hz. Yusuf'un Rüyası</span><span class="as-desc">Güneş, ay ve on bir yıldızın kendisine secde ettiğini görmesi. Yusuf Suresi 4. ayet.</span><span class="as-more">Devamını oku →</span></span>
+            </a>
+            <a class="as-card" href="#alimler" data-slot="alim">
+              <img class="as-bg" src="assets/kayan/alim-1.jpg" alt="" loading="lazy" width="640" height="480">
+              <span class="as-no">04 · Rüya âlimi</span>
+              <span class="as-body"><span class="as-title">İbn Sîrîn</span><span class="as-desc">653-729. İslam dünyasında rüya tabiri geleneğinin en çok tanınan isimlerinden.</span><span class="as-more">Devamını oku →</span></span>
+            </a>
+            <a class="as-card" href="ruya-sembolleri/balik/" data-slot="sembol">
+              <img class="as-bg" src="assets/kayan/sembol-balik.jpg" alt="" loading="lazy" width="640" height="480">
+              <span class="as-no">05 · Rüya sembolü</span>
+              <span class="as-body"><span class="as-title">Rüyada balık görmek</span><span class="as-desc">Balık rızık, kısmet, fırsat ve bollukla ilişkilendirilir.</span><span class="as-more">Devamını oku →</span></span>
+            </a>
+            <a class="as-card" href="yazilar/ruya-nedir-neden-ruya-goruruz/" aria-hidden="true" tabindex="-1">
+              <img class="as-bg" src="assets/yazi-1.jpg" alt="" loading="lazy" width="640" height="480">
+              <span class="as-no">01 · Yazı</span>
+              <span class="as-body"><span class="as-title">Rüya Nedir, Neden Rüya Görürüz?</span><span class="as-desc">Bilim, psikoloji ve İslam açısından rüya.</span><span class="as-more">Devamını oku →</span></span>
+            </a>
+            <a class="as-card" href="yazilar/her-insan-ruya-gorur-mu/" aria-hidden="true" tabindex="-1">
+              <img class="as-bg" src="assets/yazi-2.jpg" alt="" loading="lazy" width="640" height="480">
+              <span class="as-no">02 · Yazı</span>
+              <span class="as-body"><span class="as-title">Her İnsan Rüya Görür mü?</span><span class="as-desc">Bebekler ve görme engelliler rüya görür mü?</span><span class="as-more">Devamını oku →</span></span>
+            </a>
+            <a class="as-card" href="#tarih" data-slot="tarih" aria-hidden="true" tabindex="-1">
+              <img class="as-bg" src="assets/kayan/tarih-1.jpg" alt="" loading="lazy" width="640" height="480">
+              <span class="as-no">03 · Tarihte rüya</span>
+              <span class="as-body"><span class="as-title">Hz. Yusuf'un Rüyası</span><span class="as-desc">Güneş, ay ve on bir yıldızın kendisine secde ettiğini görmesi. Yusuf Suresi 4. ayet.</span><span class="as-more">Devamını oku →</span></span>
+            </a>
+            <a class="as-card" href="#alimler" data-slot="alim" aria-hidden="true" tabindex="-1">
+              <img class="as-bg" src="assets/kayan/alim-1.jpg" alt="" loading="lazy" width="640" height="480">
+              <span class="as-no">04 · Rüya âlimi</span>
+              <span class="as-body"><span class="as-title">İbn Sîrîn</span><span class="as-desc">653-729. İslam dünyasında rüya tabiri geleneğinin en çok tanınan isimlerinden.</span><span class="as-more">Devamını oku →</span></span>
+            </a>
+            <a class="as-card" href="ruya-sembolleri/balik/" data-slot="sembol" aria-hidden="true" tabindex="-1">
+              <img class="as-bg" src="assets/kayan/sembol-balik.jpg" alt="" loading="lazy" width="640" height="480">
+              <span class="as-no">05 · Rüya sembolü</span>
+              <span class="as-body"><span class="as-title">Rüyada balık görmek</span><span class="as-desc">Balık rızık, kısmet, fırsat ve bollukla ilişkilendirilir.</span><span class="as-more">Devamını oku →</span></span>
+            </a>
           </div>
         </div>
-        <div class="hc-ctl">
-          <button type="button" class="hc-arrow" data-dir="-1" aria-label="Önceki yazı"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <div class="hc-dots"><button type="button" class="hc-dot on" data-i="0" aria-label="1. yazı" aria-current="true"></button><button type="button" class="hc-dot" data-i="1" aria-label="2. yazı"></button><button type="button" class="hc-dot" data-i="2" aria-label="3. yazı"></button><button type="button" class="hc-dot" data-i="3" aria-label="4. yazı"></button><button type="button" class="hc-dot" data-i="4" aria-label="5. yazı"></button></div>
-          <button type="button" class="hc-arrow" data-dir="1" aria-label="Sonraki yazı"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-          <a class="hc-all" href="#yazilar">Tüm yazılar</a>
-        </div>
+        <a class="hc-all" href="#yazilar">Tüm yazılar →</a>
       </div>
       <div class="quick-wrap">
         <form class="quick-form" id="quickForm" novalidate>
