@@ -11,3 +11,18 @@
   header.querySelectorAll('.nav-links a').forEach(function (a) { a.addEventListener('click', function () { setDd(false); setMenu(false); }); });
   document.addEventListener('click', function (e) { if (!dd.contains(e.target)) setDd(false); });
 })();
+
+/* YouTube ikonu: "SSS" ile "Rüyanı Anlat" arasına (tüm sayfalarda) + footer YouTube bağlantısı */
+(function () {
+  var YT = 'https://www.youtube.com/@Hay%C4%B1rd%C4%B1r%C4%B0n%C5%9FallahR%C3%BCyaYorumlar%C4%B1';
+  var links = document.querySelector('#siteHeader .nav-links');
+  if (links && !links.querySelector('.nav-yt')) {
+    var a = document.createElement('a');
+    a.className = 'nav-yt'; a.href = YT; a.target = '_blank'; a.rel = 'noopener';
+    a.setAttribute('aria-label', 'YouTube kanalımız (yeni sekmede açılır)'); a.title = 'YouTube kanalımız';
+    a.innerHTML = '<svg class="nav-yt-ico" viewBox="0 0 28 20" width="30" height="21" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#FF0000"/><path d="M11 5.5v9l7.8-4.5z" fill="#fff"/></svg><span class="nav-yt-txt">YouTube</span>';
+    var cta = links.querySelector('.btn-primary');
+    if (cta) links.insertBefore(a, cta); else links.appendChild(a);
+  }
+  document.querySelectorAll('a[href="https://www.youtube.com/"]').forEach(function (f) { f.href = YT; f.target = '_blank'; f.rel = 'noopener'; });
+})();

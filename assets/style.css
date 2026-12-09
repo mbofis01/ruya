@@ -654,3 +654,14 @@ html { overflow-x: clip; }
 @media (max-width: 640px) {
   .quick-form { padding: 24px 18px 20px; }
 }
+
+/* Menü: YouTube ikonu */
+.nav-links a.nav-yt { display: inline-flex; align-items: center; gap: 10px; line-height: 0; }
+.nav-yt-ico { display: block; transition: transform .25s, filter .25s; filter: drop-shadow(0 2px 6px rgba(255, 0, 0, .25)); }
+.nav-links a.nav-yt:hover { text-shadow: none; }
+.nav-links a.nav-yt:hover .nav-yt-ico { transform: scale(1.12); filter: drop-shadow(0 4px 12px rgba(255, 0, 0, .45)); }
+.nav-yt-txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 960px) {
+  .nav-links a.nav-yt { line-height: 1.6; align-items: center; }
+  .nav-yt-txt { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
+}
