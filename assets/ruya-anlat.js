@@ -40,10 +40,14 @@
     }
     measure(); window.addEventListener('resize', measure);
     tr.querySelectorAll('img').forEach(function (im) { im.addEventListener('load', measure); im.setAttribute('draggable', 'false'); });
+    // Tarayıcının kendi "bağlantıyı/resmi sürükle" davranışını kapat (fare ile kaydırma için)
+    cards.forEach(function (c) { c.setAttribute('draggable', 'false'); });
+    sc.addEventListener('dragstart', function (e) { e.preventDefault(); });
     requestAnimationFrame(frame);
 
     sc.addEventListener('pointerdown', function (e) {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
+      if (e.pointerType === 'mouse') e.preventDefault();
       drag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, x0: x, lx: e.clientX, lt: performance.now(), moved: false, horiz: null, type: e.pointerType, card: e.target.closest('.as-card') };
       vel = 0;
     });
