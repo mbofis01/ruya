@@ -12,6 +12,91 @@
   if (car && 'IntersectionObserver' in window) {
     new IntersectionObserver(function (es) { es.forEach(function (e) { car.classList.toggle('off', !e.isIntersecting); }); }).observe(car);
   }
+  /* Şerit hareketi JS ile: otomatik kayma + parmak/fare ile sürükleme,
+     tek dokunuş durdur/başlat, çift dokunuş karta git */
+  (function () {
+    var sc = car && car.querySelector('.as-scroll'), tr = sc && sc.querySelector('.as-track');
+    if (!sc || !tr || !window.requestAnimationFrame) return;
+    sc.classList.add('js');
+    var pill = document.createElement('span'); pill.className = 'as-pill'; pill.setAttribute('aria-hidden', 'true');
+    pill.innerHTML = '❚❚ Durdu · <b>kaydırın</b> · açmak için <b>çift dokunun</b>';
+    sc.appendChild(pill);
+    var cards = tr.querySelectorAll('.as-card'), half = cards.length / 2;
+    var x = 0, loop = 1, last = 0, vel = 0;
+    var held = false, hover = false, focus = false, drag = null, lastTap = { t: 0, card: null };
+    function measure() { loop = (cards[half] && cards[0]) ? cards[half].offsetLeft - cards[0].offsetLeft : tr.scrollWidth / 2; if (loop <= 0) loop = tr.scrollWidth / 2 || 1; }
+    function speed() { return loop / (window.innerWidth <= 640 ? 30 : 38); }
+    function wrap() { while (x <= -loop) x += loop; while (x > 0) x -= loop; }
+    function setHeld(v) { held = v; sc.classList.toggle('held', v); }
+    function frame(t) {
+      var dt = last ? Math.min((t - last) / 1000, .05) : 0; last = t;
+      if (!drag) {
+        if (Math.abs(vel) > 5) { x += vel * dt; vel *= Math.pow(.04, dt); }
+        else { vel = 0; if (!held && !hover && !focus && !reduce && !car.classList.contains('off') && !document.hidden) x -= speed() * dt; }
+        wrap();
+        tr.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)';
+      }
+      requestAnimationFrame(frame);
+    }
+    measure(); window.addEventListener('resize', measure);
+    tr.querySelectorAll('img').forEach(function (im) { im.addEventListener('load', measure); im.setAttribute('draggable', 'false'); });
+    requestAnimationFrame(frame);
+
+    sc.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      drag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, x0: x, lx: e.clientX, lt: performance.now(), moved: false, horiz: null, type: e.pointerType, card: e.target.closest('.as-card') };
+      vel = 0;
+    });
+    sc.addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
+      if (drag.horiz === null && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) {
+        drag.horiz = Math.abs(dx) > Math.abs(dy);
+        if (!drag.horiz) { drag = null; return; } // dikey: sayfa kaydırması
+        drag.moved = true; sc.classList.add('drag');
+        try { sc.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+      if (!drag.horiz) return;
+      var now = performance.now(), ddt = (now - drag.lt) / 1000;
+      if (ddt > 0) vel = vel * .6 + ((e.clientX - drag.lx) / ddt) * .4;
+      drag.lx = e.clientX; drag.lt = now;
+      x = drag.x0 + dx; wrap(); drag.x0 = x - dx;
+      tr.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)';
+    });
+    function end(e) {
+      if (!drag || (e && e.pointerId !== drag.id)) return;
+      var d = drag; drag = null; sc.classList.remove('drag');
+      if (d.moved) { if (performance.now() - d.lt > 120) vel = 0; vel = Math.max(-2500, Math.min(2500, vel)); sc._suppress = true; setTimeout(function () { sc._suppress = false; }, 50); return; }
+      vel = 0;
+      if (d.type === 'mouse' || e.type === 'pointercancel') return; // fare: normal tıklama ile gider
+      // dokunuş: tek = durdur/başlat, çift = karta git
+      var now = performance.now();
+      if (d.card && lastTap.card === d.card && now - lastTap.t < 350) {
+        lastTap = { t: 0, card: null };
+        setHeld(true);
+        window.location.href = d.card.getAttribute('href');
+        return;
+      }
+      lastTap = { t: now, card: d.card };
+      setHeld(!held);
+    }
+    sc.addEventListener('pointerup', end);
+    sc.addEventListener('pointercancel', end);
+    // Dokunmatikte tek tıklamanın sayfayı açmasını engelle; farede sürükleme sonrası tıklamayı engelle
+    sc.addEventListener('click', function (e) {
+      var a = e.target.closest('.as-card'); if (!a) return;
+      if (sc._suppress || sc._touch) e.preventDefault();
+    }, true);
+    sc.addEventListener('touchstart', function () { sc._touch = true; }, { passive: true });
+    sc.addEventListener('mouseenter', function (e) { if (!sc._touch) hover = true; });
+    sc.addEventListener('mouseleave', function () { hover = false; });
+    sc.addEventListener('focusin', function () { focus = true; });
+    sc.addEventListener('focusout', function () { focus = false; });
+    // Klavye: ok tuşlarıyla kaydırma
+    sc.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { vel = e.key === 'ArrowLeft' ? 900 : -900; }
+    });
+  })();
   (function () {
     if (!car) return;
     function txt(el) { return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; }

@@ -572,7 +572,16 @@ html { overflow-x: clip; }
 .hc-all { align-self: flex-start; color: var(--mist); font-size: 14px; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid rgba(212, 175, 55, .5); }
 .hc-all:hover { color: var(--primary-gold); }
 @media (max-width: 640px) { .as-card { width: 230px; height: 300px; } .as-track { animation-duration: 30s; } }
-@media (prefers-reduced-motion: reduce) { .as-scroll { overflow-x: auto; } .as-track { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .as-scroll:not(.js) { overflow-x: auto; } .as-track { animation: none; } }
+/* JS ile sürülen kayan şerit: dokunma, sürükleme, tek/çift dokunuş */
+.as-scroll { position: relative; }
+.as-scroll.js { touch-action: pan-y; cursor: grab; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.as-scroll.js.drag { cursor: grabbing; }
+.as-scroll.js .as-track { animation: none; will-change: transform; }
+.as-scroll.js .as-card, .as-scroll.js .as-bg { -webkit-user-drag: none; }
+.as-pill { position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%) translateY(6px); z-index: 3; display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: rgba(10, 25, 47, .88); border: 1px solid rgba(212, 175, 55, .55); color: #fff; font: 600 12.5px/1.2 var(--sans); letter-spacing: .02em; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .25s, transform .25s; }
+.as-scroll.held .as-pill { opacity: 1; transform: translateX(-50%) translateY(0); }
+.as-pill b { color: var(--primary-gold); font-weight: 700; }
 
 /* ===== Hero: hızlı rüya formu ===== */
 .quick-wrap { justify-self: center; width: 100%; max-width: 420px; }
