@@ -1,4 +1,4 @@
-/* Hero karuseli, YAZ / Sesli anlat formları ve ses kaydının e-postaya gönderilmesi */
+/* Hero kayan yazı kartları, YAZ / Sesli anlat formları ve ses kaydının e-postaya gönderilmesi */
 (function () {
   'use strict';
   var MAIL = 'ruyaalemiyorum@gmail.com';
@@ -7,43 +7,49 @@
   var MAX_SEC = 15 * 60;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- Karusel ---------- */
+  /* ---------- Kayan kartlar: 3-4-5. kartlar her açılışta rastgele ---------- */
   var car = document.getElementById('heroCar');
-  if (car) {
-    var track = car.querySelector('.hc-track');
-    var slides = car.querySelectorAll('.hc-slide');
-    var dots = car.querySelectorAll('.hc-dot');
-    var page = 0, timer = null, paused = false;
-    function go(i) {
-      page = (i + slides.length) % slides.length;
-      track.style.transform = 'translateX(' + (-100 * page) + '%)';
-      slides.forEach(function (s, k) {
-        var on = k === page;
-        if (on) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true');
-        s.querySelectorAll('a').forEach(function (a) { if (on) a.removeAttribute('tabindex'); else a.setAttribute('tabindex', '-1'); });
-      });
-      dots.forEach(function (d, k) { d.classList.toggle('on', k === page); if (k === page) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
-    }
-    function start() { stop(); if (!reduce && !paused) timer = setInterval(function () { go(page + 1); }, 6000); }
-    function stop() { if (timer) clearInterval(timer); timer = null; }
-    car.querySelectorAll('.hc-arrow').forEach(function (b) { b.addEventListener('click', function () { go(page + (+b.getAttribute('data-dir'))); start(); }); });
-    dots.forEach(function (d) { d.addEventListener('click', function () { go(+d.getAttribute('data-i')); start(); }); });
-    car.addEventListener('mouseenter', function () { paused = true; stop(); });
-    car.addEventListener('mouseleave', function () { paused = false; start(); });
-    car.addEventListener('focusin', function () { paused = true; stop(); });
-    car.addEventListener('focusout', function () { paused = false; start(); });
-    car.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') go(page - 1); if (e.key === 'ArrowRight') go(page + 1); });
-    var vp = car.querySelector('.hc-viewport'), sx = null, sy = null;
-    vp.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
-    vp.addEventListener('touchend', function (e) {
-      if (sx === null) return;
-      var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
-      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { go(page + (dx < 0 ? 1 : -1)); start(); }
-      sx = null;
-    }, { passive: true });
-    document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
-    go(0); start();
+  if (car && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { es.forEach(function (e) { car.classList.toggle('off', !e.isIntersecting); }); }).observe(car);
   }
+  (function () {
+    if (!car) return;
+    function txt(el) { return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; }
+    function rnd(a) { return a[Math.floor(Math.random() * a.length)]; }
+    function firstSentence(t, max) { if (t.length <= max) return t; var c = t.slice(0, max); var k = c.lastIndexOf('. '); return k > 40 ? c.slice(0, k + 1) : c.replace(/\s+\S*$/, '') + '…'; }
+    function capTr(t) { return t.charAt(0).toLocaleUpperCase('tr') + t.slice(1); }
+    var pick = {};
+    // Tarihte görülen önemli rüyalar
+    var tCards = Array.prototype.slice.call(document.querySelectorAll('#tarih .enc-card'));
+    if (tCards.length) {
+      var ti = Math.floor(Math.random() * tCards.length), tc = tCards[ti];
+      pick.tarih = { href: '#tarih', img: 'assets/kayan/tarih-' + (ti + 1) + '.jpg', title: txt(tc.querySelector('h3')), desc: firstSentence(txt(tc.querySelector('p')), 120) };
+    }
+    // Rüya yorumcuları ve düşünürler
+    var aCards = Array.prototype.slice.call(document.querySelectorAll('#alimler .enc-card'));
+    if (aCards.length) {
+      var ai = Math.floor(Math.random() * aCards.length), ac = aCards[ai];
+      pick.alim = { href: '#alimler', img: 'assets/kayan/alim-' + (ai + 1) + '.jpg', title: txt(ac.querySelector('h3')), desc: firstSentence(txt(ac.querySelector('p')), 120) };
+    }
+    // A'dan Z'ye rüya sembolleri
+    var syms = Array.prototype.slice.call(document.querySelectorAll('#semboller a.symbol'));
+    if (syms.length) {
+      var sy = rnd(syms), name = txt(sy.querySelector('strong')), href = sy.getAttribute('href') || '#semboller';
+      var slug = (href.match(/ruya-sembolleri\/([^\/]+)/) || [])[1] || '';
+      var low = name.toLocaleLowerCase('tr');
+      var q = (sy.getAttribute('data-q') || '').replace(/i\u0307/g, 'i');
+      pick.sembol = { href: href, img: 'assets/kayan/sembol-' + slug + '.jpg', title: 'Rüyada ' + (sy.getAttribute('data-cat') === 'Diğer' && /(mak|mek)$/.test(low) ? low : low + ' görmek'), desc: firstSentence(capTr(q), 120) };
+    }
+    car.querySelectorAll('.as-card[data-slot]').forEach(function (c) {
+      var d = pick[c.getAttribute('data-slot')]; if (!d || !d.title) return;
+      c.setAttribute('href', d.href);
+      c.querySelector('.as-title').textContent = d.title;
+      c.querySelector('.as-desc').textContent = d.desc;
+      var im = c.querySelector('.as-bg');
+      im.onerror = function () { im.onerror = null; im.src = 'assets/hero-bg.jpg'; };
+      im.src = d.img;
+    });
+  })();
 
   /* ---------- Yardımcılar ---------- */
   var REQ = ['rumuz', 'yas', 'cinsiyet', 'medeni'];
