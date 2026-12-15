@@ -3,7 +3,7 @@
   'use strict';
   var MAIL = 'info@hayirdirinsallah.com';
   var ENDPOINT = 'https://formsubmit.co/ajax/' + MAIL;
-  var ENDPOINT_FORM = 'https://formsubmit.co/' + MAIL;
+  var TIMEOUT_MS = 25000;
   var MAX_SEC = 15 * 60;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -164,28 +164,50 @@
     fd.append('_template', 'table');
     fd.append('_captcha', 'false');
     if (file) fd.append('attachment', file, file.name);
-    return fetch(ENDPOINT, { method: 'POST', body: fd, headers: { Accept: 'application/json' } })
-      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || String(j.success) === 'false') throw new Error(j.message || 'Gönderilemedi'); return j; }); })
-      .catch(function (err) { if (file) return sendViaForm(fields, file); throw err; });
+    var ac = window.AbortController ? new AbortController() : null;
+    var to = setTimeout(function () { if (ac) ac.abort(); }, TIMEOUT_MS);
+    return fetch(ENDPOINT, { method: 'POST', body: fd, headers: { Accept: 'application/json' }, signal: ac ? ac.signal : undefined })
+      .then(function (r) { clearTimeout(to); return r; }, function (e) { clearTimeout(to); throw e; })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || String(j.success) === 'false') throw new Error(j.message || 'Gönderilemedi'); return j; }); });
   }
-  // Yedek yol: klasik multipart form, gizli iframe içine gönderilir
-  function sendViaForm(fields, file) {
-    return new Promise(function (res, rej) {
-      try {
-        var name = 'fs' + Date.now(), ifr = document.createElement('iframe');
-        ifr.name = name; ifr.hidden = true; document.body.appendChild(ifr);
-        var f = document.createElement('form');
-        f.action = ENDPOINT_FORM; f.method = 'POST'; f.enctype = 'multipart/form-data'; f.target = name; f.hidden = true;
-        var all = Object.assign({ _template: 'table', _captcha: 'false' }, fields);
-        Object.keys(all).forEach(function (k) { var i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = all[k] == null ? '' : all[k]; f.appendChild(i); });
-        var fi = document.createElement('input'); fi.type = 'file'; fi.name = 'attachment';
-        var dt = new DataTransfer(); dt.items.add(file); fi.files = dt.files; f.appendChild(fi);
-        document.body.appendChild(f);
-        ifr.addEventListener('load', function () { res({}); setTimeout(function () { f.remove(); ifr.remove(); }, 1000); });
-        f.submit();
-      } catch (e) { rej(e); }
+  /* ---------- Yedek yol: otomatik gönderim çalışmazsa e-posta ile gönder ---------- */
+  function mailText(fields) {
+    var lines = ['Sevgili Bünyamin Hoca,', ''];
+    Object.keys(fields).forEach(function (k) {
+      if (k.charAt(0) === '_' || fields[k] === '' || fields[k] == null) return;
+      if (k === 'Rüya') { lines.push('', 'Gördüğüm rüya:', fields[k], ''); return; }
+      lines.push(k + ': ' + fields[k]);
     });
+    return lines.join('\n');
   }
+  function fallbackBox(fields, file) {
+    var text = mailText(fields), subject = fields._subject || 'Rüya';
+    var body = text;
+    if (file) body += '\n\n(Ses kaydım bu e-postanın ekindedir.)';
+    if (body.length > 1800) body = body.slice(0, 1500) + '\n\n[Metin uzun olduğu için kısaltıldı. Lütfen "Metni kopyala" ile kopyaladığınız tam metni buraya yapıştırın.]';
+    var box = document.createElement('div'); box.className = 'fallback'; box.setAttribute('role', 'alert');
+    var h = '<p class="fb-title"><b>Otomatik gönderim şu an yapılamıyor.</b> Rüyanız kaybolmasın; e-posta ile gönderebilirsiniz:</p><div class="fb-acts">';
+    if (file) h += '<a class="fb-btn" data-fb="dl">1. Ses kaydını indir</a>';
+    h += '<a class="fb-btn fb-main" data-fb="mail">' + (file ? '2. ' : '') + 'E-posta ile gönder</a>';
+    h += '<button type="button" class="fb-btn" data-fb="copy">Metni kopyala</button></div>';
+    h += '<p class="fb-note">' + (file ? 'İndirdiğiniz ses dosyasını e-postaya ek olarak eklemeyi unutmayın. ' : '') + 'E-posta programınız açılmazsa metni kopyalayıp <a href="mailto:' + MAIL + '">' + MAIL + '</a> adresine gönderin.</p>';
+    box.innerHTML = h;
+    box.querySelector('[data-fb="mail"]').href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    if (file) { var dl = box.querySelector('[data-fb="dl"]'); dl.href = URL.createObjectURL(file); dl.download = file.name; }
+    var cp = box.querySelector('[data-fb="copy"]');
+    cp.addEventListener('click', function () {
+      var done = function () { cp.textContent = 'Kopyalandı ✓'; setTimeout(function () { cp.textContent = 'Metni kopyala'; }, 2500); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () { legacy(); });
+      else legacy();
+      function legacy() { var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) {} ta.remove(); }
+    });
+    return box;
+  }
+  function putFallback(after, box) {
+    var old = after.parentNode.querySelector(':scope > .fallback'); if (old) old.remove();
+    after.parentNode.insertBefore(box, after.nextSibling);
+  }
+  function dropFallback(scope) { var old = scope && scope.querySelector('.fallback'); if (old) old.remove(); }
 
   /* ---------- Ses kaydedici ---------- */
   function pickType() {
@@ -235,13 +257,15 @@
       fields['Kayıt süresi'] = dur; fields._subject = 'Sesli rüya · ' + (fields.Rumuz || '');
       busy = true; sendBtn.disabled = true; delBtn.disabled = true; sendBtn.textContent = 'Gönderiliyor…';
       say('Ses kaydınız gönderiliyor…');
+      dropFallback(box);
       return send(fields, file).then(function () {
         clear(); view('gonderildi');
         say('Teşekkürler! Sesli rüyanız Bünyamin Hoca\'ya ulaştı.', 'ok');
         if (opts.onSent) opts.onSent();
         return true;
       }).catch(function () {
-        say('Gönderim başarısız oldu. İnternet bağlantınızı kontrol edip tekrar "Gönder"e basın.', 'err');
+        say('Gönderim başarısız oldu. Biraz sonra tekrar "Gönder"e basabilir ya da aşağıdaki yolla e-posta ile gönderebilirsiniz.', 'err');
+        putFallback(status, fallbackBox(fields, file));
         return false;
       }).then(function (r) { busy = false; sendBtn.disabled = false; delBtn.disabled = false; sendBtn.innerHTML = SEND_HTML; return r; });
     }
@@ -266,7 +290,7 @@
     });
     delBtn.addEventListener('click', function () {
       if (busy) return;
-      clear(); view('bos'); say('Kayıt silindi. Yeniden kaydetmek için "Kaydı başlat"a basın.');
+      dropFallback(box); clear(); view('bos'); say('Kayıt silindi. Yeniden kaydetmek için "Kaydı başlat"a basın.');
       btn.focus();
     });
     sendBtn.addEventListener('click', function () { doSend(); });
@@ -357,8 +381,9 @@
       if (!lValidate(true)) return;
       var seal = lf.querySelector('.seal'); seal.disabled = true; lMsg('Rüyanız gönderiliyor…');
       var fields = letterFields('Mektup · Yazılı'); fields['Rüya'] = val(lf, 'ruya'); fields._subject = 'Yazılı rüya · ' + fields.Rumuz;
+      dropFallback(lf.parentNode);
       send(fields, null).then(function () { lMsg('Teşekkürler! Rüyanız Bünyamin Hoca\'ya ulaştı.'); lf.reset(); })
-        .catch(function () { lMsg('Gönderim başarısız oldu. Lütfen biraz sonra tekrar deneyin.', true); })
+        .catch(function () { lMsg('Gönderim başarısız oldu. Biraz sonra tekrar deneyebilir ya da aşağıdaki yolla e-posta ile gönderebilirsiniz.', true); putFallback(msg, fallbackBox(fields, null)); })
         .then(function () { seal.disabled = false; });
     });
     lf.addEventListener('input', function (e) { if (e.target.classList) e.target.classList.remove('bad'); });

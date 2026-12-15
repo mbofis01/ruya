@@ -671,3 +671,14 @@ html { overflow-x: clip; }
 .contact-note { margin-top: 10px; font-size: 15px; }
 .contact-note a { color: var(--primary-gold); text-decoration: underline; text-underline-offset: 3px; word-break: break-all; }
 .contact-note a:hover { text-decoration-thickness: 2px; }
+
+/* Yedek gönderim kutusu (otomatik gönderim çalışmazsa) */
+.fallback { margin: 14px auto 0; max-width: 820px; padding: 16px 18px; border: 1px solid rgba(212, 175, 55, .6); border-radius: 12px; background: rgba(212, 175, 55, .1); color: inherit; text-align: left; font-size: 14.5px; line-height: 1.5; }
+.letter-section > .wrap > .fallback { color: var(--text-light); }
+.fb-title { margin: 0 0 12px; }
+.fb-acts { display: flex; flex-wrap: wrap; gap: 10px; }
+.fb-btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(212, 175, 55, .7); background: transparent; color: inherit; font: 600 14px/1.2 var(--sans); text-decoration: none; cursor: pointer; }
+.fb-btn:hover { background: rgba(212, 175, 55, .18); }
+.fb-btn.fb-main { border: 0; background: var(--gold-gradient); color: var(--primary-navy); }
+.fb-note { margin: 10px 0 0; font-size: 13px; opacity: .85; }
+.fb-note a { color: inherit; text-decoration: underline; }
