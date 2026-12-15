@@ -1,7 +1,7 @@
 /* Hero kayan yazı kartları, YAZ / Sesli anlat formları ve ses kaydının e-postaya gönderilmesi */
 (function () {
   'use strict';
-  var MAIL = 'ruyaalemiyorum@gmail.com';
+  var MAIL = 'info@hayirdirinsallah.com';
   var ENDPOINT = 'https://formsubmit.co/ajax/' + MAIL;
   var ENDPOINT_FORM = 'https://formsubmit.co/' + MAIL;
   var MAX_SEC = 15 * 60;

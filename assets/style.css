@@ -665,3 +665,9 @@ html { overflow-x: clip; }
   .nav-links a.nav-yt { line-height: 1.6; align-items: center; }
   .nav-yt-txt { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
 }
+
+/* İletişim e-postası */
+.footer-links a.footer-mail { display: inline-flex; align-items: center; gap: 8px; }
+.contact-note { margin-top: 10px; font-size: 15px; }
+.contact-note a { color: var(--primary-gold); text-decoration: underline; text-underline-offset: 3px; word-break: break-all; }
+.contact-note a:hover { text-decoration-thickness: 2px; }
