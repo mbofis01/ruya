@@ -682,3 +682,14 @@ html { overflow-x: clip; }
 .fb-btn.fb-main { border: 0; background: var(--gold-gradient); color: var(--primary-navy); }
 .fb-note { margin: 10px 0 0; font-size: 13px; opacity: .85; }
 .fb-note a { color: inherit; text-decoration: underline; }
+
+/* Açılış gizlilik kartı */
+.ayd-card { position: fixed; left: 50%; bottom: 22px; z-index: 9999; width: min(440px, calc(100vw - 28px)); transform: translate(-50%, 16px); opacity: 0; pointer-events: none; transition: opacity .35s ease, transform .35s ease; background: rgba(10, 25, 47, .94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid rgba(212, 175, 55, .45); border-radius: 16px; padding: 18px 20px 16px; color: var(--mist); box-shadow: 0 18px 50px rgba(10, 25, 47, .45); text-align: center; }
+.ayd-card.on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.ayd-t { margin: 0 0 6px; font-family: var(--serif); font-size: 19px; color: var(--primary-gold); }
+.ayd-p { margin: 0 0 14px; font-size: 14px; line-height: 1.5; }
+.ayd-p a { color: #F3DE9A; text-decoration: underline; }
+.ayd-ok { border: 0; cursor: pointer; padding: 9px 26px; border-radius: 999px; background: var(--gold-gradient); color: var(--primary-navy); font: 600 14px var(--sans); }
+.ayd-ok:focus-visible, .ayd-p a:focus-visible { outline: 2px solid #F3DE9A; outline-offset: 2px; }
+.qf-consent a, .consent a { color: inherit; text-decoration: underline; }
+@media (prefers-reduced-motion: reduce) { .ayd-card { transition: none; } }
