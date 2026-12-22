@@ -2,8 +2,8 @@
 (function () {
   'use strict';
   var MAIL = 'info@hayirdirinsallah.com';
-  var ENDPOINT = 'https://formsubmit.co/ajax/' + MAIL;
-  var TIMEOUT_MS = 25000;
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbxdvTVo9tO4essngSUYjIuUn4KfU45vDsj7BI2kT2H9fMV9m0eNlNdkklG_JAhkgU4W/exec';
+  var TIMEOUT_MS = 60000;
   var MAX_SEC = 15 * 60;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -158,17 +158,30 @@
   function stamp() { var d = new Date(); function p(x) { return (x < 10 ? '0' : '') + x; } return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + '_' + p(d.getHours()) + p(d.getMinutes()); }
   function slug(t) { return (t || 'rumuz').toLocaleLowerCase('tr').replace(/[^a-z0-9çğıöşü]+/g, '-').replace(/^-|-$/g, '').slice(0, 30) || 'rumuz'; }
 
+  function toBase64(file) {
+    return new Promise(function (res, rej) {
+      var fr = new FileReader();
+      fr.onload = function () { res(String(fr.result).split(',')[1] || ''); };
+      fr.onerror = function () { rej(fr.error); };
+      fr.readAsDataURL(file);
+    });
+  }
+  /* Google Apps Script web uygulamasına gönderir (Gmail + Drive).
+     Content-Type text/plain: tarayıcı ön-kontrol (preflight) yapmasın diye. */
   function send(fields, file) {
-    var fd = new FormData();
-    Object.keys(fields).forEach(function (k) { if (fields[k] !== '' && fields[k] != null) fd.append(k, fields[k]); });
-    fd.append('_template', 'table');
-    fd.append('_captcha', 'false');
-    if (file) fd.append('attachment', file, file.name);
-    var ac = window.AbortController ? new AbortController() : null;
-    var to = setTimeout(function () { if (ac) ac.abort(); }, TIMEOUT_MS);
-    return fetch(ENDPOINT, { method: 'POST', body: fd, headers: { Accept: 'application/json' }, signal: ac ? ac.signal : undefined })
-      .then(function (r) { clearTimeout(to); return r; }, function (e) { clearTimeout(to); throw e; })
-      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || String(j.success) === 'false') throw new Error(j.message || 'Gönderilemedi'); return j; }); });
+    var alanlar = {};
+    Object.keys(fields).forEach(function (k) { if (k.charAt(0) !== '_' && fields[k] !== '' && fields[k] != null) alanlar[k] = fields[k]; });
+    var payload = { konu: fields._subject || 'Yeni rüya', alanlar: alanlar };
+    var prep = file
+      ? toBase64(file).then(function (b64) { payload.ses = b64; payload.sesAdi = file.name; payload.sesTur = file.type || 'audio/webm'; })
+      : Promise.resolve();
+    return prep.then(function () {
+      var ac = window.AbortController ? new AbortController() : null;
+      var to = setTimeout(function () { if (ac) ac.abort(); }, TIMEOUT_MS);
+      return fetch(ENDPOINT, { method: 'POST', body: JSON.stringify(payload), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, signal: ac ? ac.signal : undefined })
+        .then(function (r) { clearTimeout(to); return r; }, function (e) { clearTimeout(to); throw e; })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || j.durum !== 'ok') throw new Error(j.mesaj || 'Gönderilemedi'); return j; }); });
+    });
   }
   /* ---------- Yedek yol: otomatik gönderim çalışmazsa e-posta ile gönder ---------- */
   function mailText(fields) {
